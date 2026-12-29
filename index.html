@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNYLA — Tamil Nadu Youth Law Association</title>
+
+    <!-- CSS Links (same folder ./ ) -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./card.css">
+</head>
+<body>
+
+    <div id="scrollProgress"></div>
+
+    <!-- ROYAL SPLASH SCREEN -->
+    <div id="tnylaSplash">
+        <img class="splash-logo" src="images/TNYLA_logo.webp" alt="TNYLA Crest">
+        <div class="splash-kicker">Tamil Nadu Youth Law Association</div>
+        <div class="splash-title">TAMIL NADU YOUTH LAW ASSOCIATION</div>
+        <div class="splash-motto">“Learn, Lead, Serve”</div>
+        <div class="splash-counter" id="splashCounter">0%</div>
+        <div class="splash-track">
+            <div class="splash-fill" id="splashFill"></div>
+        </div>
+    </div>
+
+    <!-- STICKY LIQUID GLASS HEADER -->
+    <header class="main-header">
+        <div class="header-logo">
+            <img src="images/TNYLA_logo.webp" alt="TNYLA Logo">
+        </div>
+
+        <div class="header-title">
+            <h1 data-i18n="orgName">TAMIL NADU YOUTH LAW ASSOCIATION</h1>
+            <h2>( TNYLA )</h2>
+            <div class="title-line"></div>
+            <h3>LEARN <span>•</span> LEAD <span>•</span> SERVE</h3>
+        </div>
+
+        <div class="member-radial-wrapper" id="memberRadialMenu">
+            <span id="headerMemberName" class="header-member-name" hidden></span>
+            <button type="button" class="replay-intro-btn" onclick="replaySplash()">Replay Intro</button>
+            <button type="button" class="member-trigger-btn" id="memberTriggerBtn" aria-label="Member Portal Menu">
+                <svg class="user-svg" viewBox="0 0 24 24">
+                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                </svg>
+                <span class="blink-dot"></span>
+            </button>
+
+            <div class="radial-items">
+                <button type="button" class="radial-pill item-1" onclick="openMemberLoginModal()">Member Login</button>
+                <button type="button" class="radial-pill item-2" onclick="viewProfile()">My Profile &amp; ID Card</button>
+                <a class="radial-pill item-3" href="#benefits" onclick="closeMemberMenu()">Membership Benefits</a>
+                <button type="button" class="radial-pill item-4" onclick="openSettingsModal()">Settings</button>
+                <a class="radial-pill item-5" href="#join" onclick="closeMemberMenu()">Help &amp; Support</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <a href="#home" data-i18n="navHome">HOME</a>
+        <a href="#about" data-i18n="navAbout">ABOUT US</a>
+        <a href="#president" data-i18n="navPresident">PRESIDENT'S CORNER</a>
+        <a href="#leaderboard">LEADERBOARD</a>
+        <a href="#leadership" data-i18n="navLeadership">LEADERSHIP</a>
+        <a href="#zones" data-i18n="navZones">OUR FOUR ZONES</a>
+        <a href="#gallery" data-i18n="navGallery">GALLERY</a>
+        <a href="#join-tnyla" data-i18n="navJoin">MEMBERSHIP</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+        <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.webp">
+            <source src="images/hero-web.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <div class="hero-center-org">TAMIL NADU YOUTH LAW ASSOCIATION</div>
+            <h1 class="hero-heading">Empowering the <span>Youth</span></h1>
+            <h2 class="hero-subheading">Strengthening the <span>Legal Fraternity</span></h2>
+            <p>A State-Level Association for Law Students, Future Advocates and Legal Professionals</p>
+            <div class="hero-ctas">
+                <a class="btn-gold" href="#join-tnyla">Join TNYLA</a>
+                <button type="button" class="btn-outline-gold" onclick="openMemberLoginModal()">Member Login</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RIGHT-TO-LEFT TICKER -->
+    <div class="tnyla-ticker-bar">
+        <div class="tnyla-ticker-label">TNYLA UPDATES</div>
+        <div class="tnyla-ticker-viewport">
+            <div class="tnyla-ticker-track">
+                <span class="tnyla-ticker-item"><strong>Registrations Open:</strong> Law Students ₹100 · Lawyers &amp; Practising Advocates ₹1,000</span>
+                <span class="tnyla-ticker-item"><strong>6 Coordinators Per Zone:</strong> North, Central, South &amp; West Zonal Committees active</span>
+                <span class="tnyla-ticker-item"><strong>Digital ID Cards:</strong> Sample cards with member ID QR and PNG/PDF downloads</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPACT STATS -->
+    <div class="stats-strip reveal">
+        <div class="stat-box">
+            <div class="stat-num" data-count="4">0</div>
+            <div class="stat-label">Regional Zones</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" data-count="9">0</div>
+            <div class="stat-label">State Committee</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" data-count="30">0</div>
+            <div class="stat-label">Districts Covered</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" data-count="200">0</div>
+            <div class="stat-label">Active Members</div>
+        </div>
+    </div>
+<!-- TNYLA இன்றைய திருக்குறள் (எங்களைப் பற்றி பிரிவுக்கு மேல்) -->
+<section id="daily-thirukkural" class="tnyla-kural-wrap" aria-label="இன்றைய திருக்குறள்">
+
+<video
+  id="thiruBgVideo"
+  class="tnyla-kural-video"
+  src="images/thiru.mp4"
+  autoplay
+  loop
+  muted
+  playsinline
+  preload="auto"
+  disablePictureInPicture
+></video>
+
+
+
+
+    <source src="images/thiru.mp4" type="video/mp4" />
+  </video>
+
+  <div class="tnyla-kural-scrim" aria-hidden="true"></div>
+
+  <div class="tnyla-liquid-card">
+    <div class="tnyla-kural-head">
+      <div class="tnyla-kural-meta">
+        <span class="tnyla-kural-day" id="kuralDay">நாள் 1</span>
+        <span id="kuralSection">அறத்துப்பால்</span>
+        <span>/</span>
+        <span id="kuralChapter">கடவுள் வாழ்த்து</span>
+        <span id="kuralNo">குறள் 1</span>
+      </div>
+
+      <div class="tnyla-kural-actions">
+        <button type="button" class="tnyla-glass-btn" id="kuralPrev">முந்தையது</button>
+        <button type="button" class="tnyla-glass-btn" id="kuralNext">அடுத்தது</button>
+      </div>
+    </div>
+
+    <blockquote class="tnyla-kural-text" id="kuralCouplet">
+      அகர முதல எழுத்தெல்லாம் ஆதி<br />
+      பகவன் முதற்றே உலகு.
+    </blockquote>
+
+    <p class="tnyla-kural-meaning" id="kuralMeaning">
+      எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டிருக்கின்றன; அதுபோல உலகம் கடவுளை அடிப்படையாகக் கொண்டிருக்கிறது.
+    </p>
+
+    <div class="tnyla-kural-foot">
+      <span id="kuralLockNote">24 மணி நேர சுழற்சி • வருங்காலக் குறள்கள் பூட்டப்பட்டுள்ளன</span>
+      <span id="kuralCount">1 / 1330</span>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about-section">
+  <!-- ஏற்கனவே உள்ள எங்களைப் பற்றி பகுதி -->
+</section>
+
+<script src="app.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ABOUT: SPLIT CONSTITUTIONAL EDITORIAL -->
+    <section class="about-split-section reveal" id="about">
+        <div class="about-split-card">
+            <div class="about-split-left">
+                <div class="about-left-kicker" data-i18n="aboutKicker">ARTICLE I · MISSION</div>
+                <h2 class="about-left-title" data-i18n="aboutTitle">ABOUT TNYLA</h2>
+                <div class="about-section-mark" aria-hidden="true">§</div>
+                <div class="about-motto-stack">
+                    <span data-i18n="mottoLearn">LEARN</span>
+                    <span data-i18n="mottoLead">LEAD</span>
+                    <span data-i18n="mottoServe">SERVE</span>
+                </div>
+            </div>
+
+            <div class="about-split-right">
+                <div class="about-right-kicker" data-i18n="aboutOrgKicker">TAMIL NADU YOUTH LAW ASSOCIATION</div>
+                <h3 class="about-right-heading" data-i18n="aboutHeading">Constitutional Youth Movement</h3>
+                <div class="about-right-line"></div>
+                <p class="about-right-text" data-i18n="aboutPara">
+                    The Tamil Nadu Youth Law Association (TNYLA) is a state-level youth legal movement dedicated to uniting law students, legal graduates, and practising advocates across all 38 districts of Tamil Nadu under the motto “United For Justice , Empowered By Law, Standing For Rights.” The association bridges classroom jurisprudence with ethical advocacy through moot court competitions, legal drafting workshops, senior advocate mentorship, and free legal aid camps. Guided by a 9-member State Committee and four regional zones (North, Central, South, and West), TNYLA empowers young legal minds to uphold constitutional values, build strong professional networks, and serve society with integrity.
+                </p>
+                <div class="about-right-footer">
+                    <span data-i18n="aboutFooterLeft">38 DISTRICTS · 4 ZONES</span>
+                    <span data-i18n="aboutFooterRight">EST. TAMIL NADU</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESIDENT'S CORNER -->
+    <section class="president-section reveal" id="president">
+        <div class="president-card">
+            <div class="president-left-box">
+                <div class="president-photo-wrap">
+                    <img src="images/leader-1.webp" alt="Praveenkumar.M">
+                </div>
+                <div class="president-nameplate">
+                    <h3>Praveenkumar.M</h3>
+                    <div class="role-line">Founder &amp; State President</div>
+                    <div class="deg-line">SC-01 · Tamil Nadu Youth Law Association</div>
+                </div>
+            </div>
+            <div>
+                <div class="sec-kicker">President's Corner</div>
+                <h2 class="president-heading">Message from the President</h2>
+                <div class="president-quote-mark">“</div>
+                <div class="president-quote">Learn the law with discipline, lead with integrity, and serve the people with courage.</div>
+                <div class="president-msg-label">Leadership Note</div>
+                <div class="president-msg-wrap" id="presidentMsgWrap">
+                    <p class="president-msg">
+                        I am Praveenkumar.M, Founder and State President of the Tamil Nadu Youth Law Association (TNYLA). This movement was established to unite law students, LL.M scholars, and young advocates under a shared commitment to Learn, Lead, and Serve.<br><br>
+                        Across our North, Central, South, and West zones, TNYLA bridges classroom jurisprudence with ethical advocacy, moot court training, and community legal support so every member graduates ready to uphold constitutional values.
+                    </p>
+                </div>
+                <button type="button" class="president-read-btn" id="presidentToggleBtn" onclick="togglePresidentMsg()">Read More ▾</button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+<section id="journey" class="tnyla-journey-section" aria-labelledby="tnylaJourneyTitle">
+  <!-- Fixed Background Image Layer (Smooth on Tablet & Mobile) -->
+  <div class="tnyla-journey-bg-layer" aria-hidden="true">
+    <img src="images/tnyla-court-fade.png" alt="" class="tnyla-journey-bg-img" />
+    <div class="tnyla-journey-bg-overlay"></div>
+  </div>
+
+  <div class="tnyla-journey-container">
+    <header class="tnyla-journey-header reveal-item">
+      <span class="tnyla-eyebrow" data-journey-i18n="eyebrow">Constitutional Chronicle · 2026</span>
+      <h2 id="tnylaJourneyTitle" class="tnyla-journey-title" data-journey-i18n="title">Our Journey</h2>
+      <p class="tnyla-journey-subtitle" data-journey-i18n="subtitle">
+        From a bold vision to a statewide legal movement across all 30 districts of Tamil Nadu.
+      </p>
+    </header>
+
+    <div class="tnyla-timeline">
+      <div class="tnyla-timeline-track" aria-hidden="true">
+        <div class="tnyla-timeline-progress" id="tnylaTimelineProgress"></div>
+      </div>
+
+      <article class="tnyla-milestone reveal-item">
+        <div class="tnyla-milestone-node" aria-hidden="true"></div>
+        <div class="tnyla-milestone-card">
+          <span class="tnyla-milestone-phase" data-journey-i18n="p1Phase">2026 · Phase I · The Spark</span>
+          <h3 data-journey-i18n="p1Title">Born to Unite Young Legal Minds</h3>
+          <p data-journey-i18n="p1Desc">
+            TNYLA began with a single conviction: law students, graduates, and young advocates deserve a fearless, united platform. Built on “United For Justice, Empowered By Law, Standing For Rights,” it turned isolated voices into a statewide constitutional brotherhood.
+          </p>
+        </div>
+      </article>
+
+      <article class="tnyla-milestone reveal-item">
+        <div class="tnyla-milestone-node" aria-hidden="true"></div>
+        <div class="tnyla-milestone-card">
+          <span class="tnyla-milestone-phase" data-journey-i18n="p2Phase">2026 · Phase II · The Backbone</span>
+          <h3 data-journey-i18n="p2Title">9-Member State Committee Formed</h3>
+          <p data-journey-i18n="p2Desc">
+            Vision became action with a dedicated 9-member State Committee leading administration, finance, organising, and student outreach—ensuring every initiative is disciplined, transparent, and accountable.
+          </p>
+        </div>
+      </article>
+
+      <article class="tnyla-milestone reveal-item">
+        <div class="tnyla-milestone-node" aria-hidden="true"></div>
+        <div class="tnyla-milestone-card">
+          <span class="tnyla-milestone-phase" data-journey-i18n="p3Phase">2026 · Phase III · Statewide Reach</span>
+          <h3 data-journey-i18n="p3Title">Four Zones. 38 Districts. One Voice.</h3>
+          <p data-journey-i18n="p3Desc">
+            Through North, Central, South, and West Zones—each driven by dedicated Zonal Coordinators—TNYLA expanded into 52+ law colleges and every district, powering moot courts, drafting workshops, and free legal aid camps.
+          </p>
+        </div>
+      </article>
+
+      <article class="tnyla-milestone reveal-item">
+        <div class="tnyla-milestone-node" aria-hidden="true"></div>
+        <div class="tnyla-milestone-card">
+          <span class="tnyla-milestone-phase" data-journey-i18n="p4Phase">Late 2026 · Phase IV · Digital Justice Era</span>
+          <h3 data-journey-i18n="p4Title">Smart Portal &amp; Daily Thirukkural</h3>
+          <p data-journey-i18n="p4Desc">
+            We modernized association operations with automated member onboarding, sequential Membership IDs, QR-verified multi-tier digital ID cards, and a daily rotating Thirukkural wisdom archive—blending Tamil heritage with modern legal governance.
+          </p>
+        </div>
+      </article>
+    </div>
+
+<!-- Special Thanks Link Banner (Place right above President Signature Box) -->
+<div class="special-thanks-teaser">
+  <div class="st-teaser-badge">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true">
+      <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+    </svg>
+    <span>Pillars of Gratitude / சிறப்பு நன்றி</span>
+  </div>
+  <h3 class="st-teaser-title">Special Thanks</h3>
+  <p class="st-teaser-desc">
+    எங்கள் பயணத்தில் வழிகாட்டி, ஆதரவளித்து துணை நின்ற அனைவருக்கும் மனமார்ந்த நன்றி.
+  </p>
+  <a href="thanks.html" class="st-teaser-btn">
+    <span>View Special Thanks / நன்றிப் பக்கம் காண்க</span>
+    <span class="st-arrow">→</span>
+  </a>
+</div>
+
+
+
+
+
+
+
+
+    <!-- President's Corner Sign-off Card with Original Gold Signature -->
+    <div class="tnyla-signoff-card reveal-item">
+      <div class="tnyla-signoff-copy">
+        <span class="tnyla-eyebrow" data-journey-i18n="msgLabel">Message of Commitment</span>
+        <p class="tnyla-signoff-quote" data-journey-i18n="msgQuote">
+          “A courtroom isn’t the only place where justice is defended—it begins the moment young minds stand together with ethics, courage, and purpose. TNYLA is not just an association; it is a movement.”
+        </p>
+        <div class="tnyla-signoff-meta">
+          <strong>Praveenkumar.M</strong>
+          <span data-journey-i18n="msgRole">Founder &amp; State President · TNYLA</span>
+        </div>
+      </div>
+
+      <div class="tnyla-signature-wrap">
+        <img
+          src="images/tnyla-signature-gold.png"
+          alt="Praveenkumar.M Signature"
+          class="tnyla-sign-img"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+    <!-- STATE COMMITTEE -->
+    <section class="leadership-section reveal" id="leadership">
+        <h2 class="leadership-title">State Committee</h2>
+        <div class="leadership-subtitle">SC-01 TO SC-09 · STATE PRESIDENT &amp; STATE OFFICE BEARERS</div>
+
+        <div class="lead-toggle-bar">
+            <button type="button" class="lead-toggle-btn active" id="btnCardView" onclick="setLeadershipView('card')">Card View</button>
+            <button type="button" class="lead-toggle-btn" id="btnTableView" onclick="setLeadershipView('table')">Directory View</button>
+        </div>
+
+        <div class="leadership-grid" id="leadershipGrid"></div>
+        <div class="status-table-wrap" id="leadershipTable"></div>
+    </section>
+
+    <!-- 2×2 ZONAL DIRECTORY -->
+    <section class="tnyla-zone-section reveal" id="zones">
+        <div class="tnyla-zone-header">
+            <h2>Zonal Directory</h2>
+            <div class="tnyla-gold-divider"></div>
+            <p class="tnyla-colleges-label">Select a zone to view all 6 Zonal Coordinators</p>
+        </div>
+        <div class="tnyla-zone-grid" id="zoneGrid"></div>
+    </section>
+
+    <!-- TAP-TO-FLIP MEMBER BENEFITS -->
+    <section class="flip-section reveal" id="benefits">
+        <div class="section-title">Membership Benefits</div>
+        <div class="flip-grid">
+            <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div class="flip-icon">⚖️</div>
+                        <h3>Moot Courts &amp; Advocacy</h3>
+                        <span class="flip-tap-hint">Tap to Flip</span>
+                    </div>
+                    <div class="flip-back">
+                        <p>Participate in state-level moot courts, drafting clinics, and senior advocate mentorship sessions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div class="flip-icon">🪪</div>
+                        <h3>Verified Digital ID</h3>
+                        <span class="flip-tap-hint">Tap to Flip</span>
+                    </div>
+                    <div class="flip-back">
+                        <p>Preview both sides of your sample member card and download a PNG or PDF after committee approval.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div class="flip-icon">🤝</div>
+                        <h3>Legal Aid &amp; Network</h3>
+                        <span class="flip-tap-hint">Tap to Flip</span>
+                    </div>
+                    <div class="flip-back">
+                        <p>Connect with zonal chapters across all 38 districts for pro-bono camps and career guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TNYLA SAPPHIRE CHAMPIONSHIP LEADERBOARD -->
+    <section class="lb-section reveal" id="leaderboard">
+        <div class="lb-card">
+            <div class="lb-head">
+                <div class="lb-kicker">LIVE STANDINGS</div>
+                <h2 class="lb-title">Zonal Championship</h2>
+                <div class="lb-tabs">
+                    <button type="button" class="lb-tab active" onclick="switchLbTab('points', this)">Points</button>
+                    <button type="button" class="lb-tab" onclick="switchLbTab('camps', this)">Legal Camps</button>
+                    <button type="button" class="lb-tab" onclick="switchLbTab('members', this)">Members</button>
+                </div>
+            </div>
+            <div class="lb-podium" id="lbPodium"></div>
+            <div class="lb-list" id="lbList"></div>
+        </div>
+    </section>
+
+    <!-- JOIN VIDEO CARDS (SINGLE ENTRY POINT) -->
+    <section id="join-tnyla" class="join-video-section" aria-label="Join Membership">
+        <video
+            id="joinBgVideo"
+            class="join-bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+        >
+            <source src="images/night.mp4" type="video/mp4">
+        </video>
+
+        <div class="join-bg-overlay"></div>
+
+        <div class="join-content">
+            <div class="join-header slide-down-slow">
+                <span class="join-kicker">MEMBERSHIP APPLICATION</span>
+                <h2 class="join-title">Join Membership</h2>
+                <p class="join-subtitle">
+                    Select your membership category first. Your 8-step application opens strictly step-by-step based on your selection.
+                </p>
+            </div>
+
+            <div class="join-cards-grid">
+                <button type="button" class="join-glass-card slide-step-1" onclick="selectMembershipCategory('student')">
+                    <span class="step-badge">01</span>
+                    <h3>Law Students</h3>
+                    <p>3-Year LL.B, 5-Year LL.B &amp; LL.M students currently enrolled.</p>
+                    <span class="fee-pill">Joining Fee: ₹100</span>
+                </button>
+
+                <button type="button" class="join-glass-card slide-step-2" onclick="selectMembershipCategory('lawyer')">
+                    <span class="step-badge">02</span>
+                    <h3>Lawyers</h3>
+                    <p>Law graduates in advisory, corporate, notarial, or documentation roles.</p>
+                    <span class="fee-pill">Joining Fee: ₹1,000</span>
+                </button>
+
+                <button type="button" class="join-glass-card slide-step-3" onclick="selectMembershipCategory('advocate')">
+                    <span class="step-badge">03</span>
+                    <h3>Practising Advocates</h3>
+                    <p>Enrolled advocates in active practice before any court.</p>
+                    <span class="fee-pill">Joining Fee: ₹1,000</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STRICT CATEGORY-FIRST 8-STEP REGISTRATION WIZARD -->
+    <section class="reg-section reveal" id="join">
+        <div class="reg-card">
+            <div class="sec-kicker" style="text-align:center;">Membership Application</div>
+            <h2 class="section-title" style="margin-bottom:6px;">Join TNYLA</h2>
+            <p style="text-align:center;color:var(--text-muted);font-size:13px;">Complete your 8-step application below.</p>
+
+            <!-- 8-Step Progress Bar -->
+            <div class="stepper-bar" id="stepperBar">
+                <div class="step-pill" id="sp-1">1</div>
+                <div class="step-pill" id="sp-2">2</div>
+                <div class="step-pill" id="sp-3">3</div>
+                <div class="step-pill" id="sp-4">4</div>
+                <div class="step-pill" id="sp-5">5</div>
+                <div class="step-pill" id="sp-6">6</div>
+                <div class="step-pill" id="sp-7">7</div>
+                <div class="step-pill" id="sp-8">8</div>
+            </div>
+
+            <!-- Steps Container -->
+            <div id="wizardStepsWrap" style="display:none;">
+                <form id="tnylaRegForm" novalidate onsubmit="return false;">
+                    <div class="wizard-step-panel active" id="step-1">
+                        <h3>Step 1/8 — Personal Details</h3>
+                        <div class="form-grid">
+                            <div class="field"><label for="regName">Full Name *</label><input type="text" id="regName" maxlength="90" required placeholder="e.g. Karthik R"></div>
+                            <div class="field"><label for="regGender">Gender *</label><select id="regGender"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+                            <div class="field"><label for="regDob">Date of Birth *</label><input type="date" id="regDob" required></div>
+                            <div class="field"><label for="regBlood">Blood Group</label><select id="regBlood"><option value="">Prefer not to say</option><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option><option>A-</option><option>B-</option><option>AB-</option></select></div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step-panel" id="step-2">
+                        <h3>Step 2/8 — Contact &amp; Zone</h3>
+                        <div class="form-grid">
+                            <div class="field"><label for="regEmail">Email Address *</label><input type="email" id="regEmail" maxlength="150" required placeholder="name@example.com"></div>
+                            <div class="field"><label for="regPassword">Create password (12–128 characters) *</label><input type="password" id="regPassword" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+                            <div class="field"><label for="regPhone">Mobile / WhatsApp *</label><input type="tel" id="regPhone" maxlength="150" required placeholder="9876543210"></div>
+                            <div class="field"><label for="regZone">Zone *</label><select id="regZone"><option>North Zone</option><option>Central Zone</option><option>South Zone</option><option>West Zone</option></select></div>
+                            <div class="field"><label for="regDistrict">District *</label><input type="text" id="regDistrict" maxlength="150" required placeholder="e.g. Chennai"></div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step-panel" id="step-3">
+                        <h3>Step 3/8 — Legal Education</h3>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="regDegree">Law Degree *</label>
+                                <select id="regDegree">
+                                    <option>3-Year LL.B</option>
+                                    <option>5-Year B.A. LL.B (Hons.)</option>
+                                    <option>5-Year B.Com. LL.B</option>
+                                    <option>5-Year B.B.A. LL.B</option>
+                                    <option>LL.M</option>
+                                </select>
+                            </div>
+                            <div class="field"><label for="regCollege">Institution / Law College *</label><input type="text" id="regCollege" maxlength="150" required placeholder="College or University Name"></div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step-panel" id="step-4">
+                        <h3 id="step4Title">Step 4/8 — Academic / Practice Details</h3>
+                        <div class="form-grid" id="step4DynamicFields"></div>
+                    </div>
+
+                    <div class="wizard-step-panel" id="step-5">
+                        <h3>Step 5/8 — Address &amp; Emergency Contact</h3>
+                        <div class="form-grid">
+                            <div class="field" style="grid-column:1/-1;"><label for="regAddress">Residential Address *</label><textarea id="regAddress" maxlength="350" rows="2" required placeholder="Door No, Street, Area, Pincode"></textarea></div>
+                            <div class="field"><label for="regEmgName">Emergency Contact Name *</label><input type="text" id="regEmgName" maxlength="150" required></div>
+                            <div class="field"><label for="regEmgPhone">Emergency Contact Number *</label><input type="tel" id="regEmgPhone" maxlength="150" required></div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step-panel" id="step-6">
+                        <h3>Step 6/8 — Photo &amp; Document Upload</h3>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="regPhoto">Portrait · JPEG, PNG or WebP, up to 5 MB and 25 megapixels *</label>
+                                <input type="file" id="regPhoto" accept="image/jpeg,image/png,image/webp" required onchange="previewRegPhoto(event)">
+                                <canvas id="portraitPreview" width="700" height="700" hidden aria-label="Square portrait preview"></canvas>
+                                <fieldset id="photoAdjust" hidden>
+                                    <legend>Adjust square crop</legend>
+                                    <label for="photoZoom">Zoom</label><input type="range" id="photoZoom" min="100" max="300" value="100">
+                                    <label for="photoX">Horizontal</label><input type="range" id="photoX" min="0" max="100" value="50">
+                                    <label for="photoY">Vertical</label><input type="range" id="photoY" min="0" max="100" value="50">
+                                    <button type="button" class="link-action" onclick="resetCrop()">Reset crop</button>
+                                </fieldset>
+                            </div>
+                            <div class="field">
+                                <label for="regDoc" id="docLabel">ID Proof / Certificate *</label>
+                                <input type="file" id="regDoc" onchange="checkUpload(this)" accept="image/jpeg,image/png,image/webp,.pdf" required>
+                                <small>JPEG, PNG, WebP or PDF · 5 MB maximum</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step-panel" id="step-7">
+                        <h3>Step 7/8 — Review your details</h3>
+                        <div id="regReviewSummary" style="margin-top:12px;padding:16px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--border-soft);font-size:13.5px;"></div>
+                    </div>
+
+                    <div class="wizard-step-panel" id="step-8">
+                        <h3>Step 8/8 — Membership fee and submission</h3>
+                        <div style="margin-top:12px;padding:18px;border-radius:16px;background:var(--bg-soft);border:1.5px solid var(--gold);text-align:center;">
+                            <div style="font-size:13px;font-weight:700;color:var(--text-muted);" id="payCategoryLabel">Category</div>
+                            <div style="font-family:var(--font-serif);font-size:38px;font-weight:700;color:var(--crimson);margin:6px 0;" id="payAmountLabel">₹100</div>
+                            <p style="font-size:12.5px;margin-bottom:14px;">Submit for committee review. Pay separately through the association. Your card becomes available after the committee verifies your proof and fee.</p>
+                            <button type="button" class="btn-gold" id="submitApplication" onclick="completeRegistration()">Submit application</button>
+                        </div>
+                    </div>
+
+                    <div class="wizard-nav">
+                        <button type="button" class="lead-toggle-btn" style="border:1px solid var(--border-soft);padding:10px 18px;" id="btnPrevStep" onclick="changeStep(-1)">&lt; Back</button>
+                        <button type="button" class="btn-gold" id="btnNextStep" onclick="changeStep(1)">Next &gt;</button>
+                    </div>
+                    <p role="alert" id="regError"></p>
+                    <button hidden type="button" id="existingLogin" class="link-action" onclick="openMemberLoginModal(); byId('loginUserId').value=value('regEmail')">Check my existing application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUR-ZONE GALLERY -->
+    <section class="gallery-section reveal" id="gallery">
+        <div class="sec-kicker" style="text-align:center;">Events &amp; Chapters</div>
+        <h2 class="section-title">TNYLA Gallery</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item" role="button" tabindex="0" onclick="openZoneGallery('north')">
+                <img src="images/chennai.PNG" alt="North Zone" loading="lazy">
+            </figure>
+            <figure class="gallery-item" role="button" tabindex="0" onclick="openZoneGallery('central')">
+                <img src="images/tirichi.PNG" alt="Central Zone" loading="lazy">
+            </figure>
+            <figure class="gallery-item" role="button" tabindex="0" onclick="openZoneGallery('south')">
+                <img src="images/madurai.PNG" alt="South Zone" loading="lazy">
+            </figure>
+            <figure class="gallery-item" role="button" tabindex="0" onclick="openZoneGallery('west')">
+                <img src="images/covai.PNG" alt="West Zone" loading="lazy">
+            </figure>
+        </div>
+    </section>
+
+    <!-- Zone Photos Overlay -->
+    <div id="zoneGalleryOverlay" class="zone-gallery-overlay" aria-hidden="true">
+        <div class="zone-gallery-topbar">
+            <button type="button" class="zone-gallery-back" onclick="closeZoneGallery()">&#8592; Back</button>
+            <button type="button" class="zone-gallery-close" onclick="closeZoneGallery()" aria-label="Close">&times;</button>
+        </div>
+        <div id="zoneGalleryGrid" class="zone-photos-grid"></div>
+    </div>
+
+    <!-- Photo Lightbox -->
+    <div id="photoLightbox" class="photo-lightbox" onclick="closePhotoLightbox(event)" aria-hidden="true">
+        <button type="button" class="lightbox-close" onclick="closePhotoLightbox()" aria-label="Close">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" onclick="changeLightboxPhoto(-1)" aria-label="Previous">&#10094;</button>
+        <img id="lightboxImg" src="" alt="Gallery Photo">
+        <button type="button" class="lightbox-nav lightbox-next" onclick="changeLightboxPhoto(1)" aria-label="Next">&#10095;</button>
+    </div>
+
+    <footer id="secretAdminFooter" title="Tamil Nadu Youth Law Association">
+        <p>© 2026 Tamil Nadu Youth Law Association (TNYLA) · All Rights Reserved</p>
+        <button type="button" class="btn-outline-gold" onclick="showAdmin()">Committee login</button>
+        <div class="footer-hint">Learn • Lead • Serve</div>
+    </footer>
+
+    <!-- MODAL: 3:4 LIQUID GLASS LEADER -->
+    <div class="modal-backdrop" id="leaderModal" onclick="if(event.target===this) closeModal('leaderModal')">
+        <div class="glass-leader-card" style="position:relative;">
+            <button aria-label="Close" type="button" class="modal-close-x" onclick="closeModal('leaderModal')">×</button>
+            <div class="glass-leader-photo"><img id="lmPhoto" src="" alt="Leader"></div>
+            <div class="leader-role-kicker" id="lmCode">SC-02</div>
+            <h3 id="lmName" style="font-family:var(--font-serif);font-size:26px;margin-top:4px;"></h3>
+            <p id="lmRole" style="color:var(--gold-light);font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:4px 0 10px;"></p>
+            <p id="lmBio" style="font-size:13px;line-height:1.65;opacity:0.92;"></p>
+        </div>
+    </div>
+
+    <!-- MODAL: 6-COORDINATOR ZONE MODAL WITH TABS -->
+    <div class="modal-backdrop" id="zoneModal" onclick="if(event.target===this) closeModal('zoneModal')">
+        <div class="modal-card">
+            <button aria-label="Close" type="button" class="modal-close-x" onclick="closeModal('zoneModal')">×</button>
+            <div class="zone-banner">
+                <h3 id="zmTitle" style="font-family:var(--font-serif);font-size:26px;">Zone</h3>
+                <p id="zmDistricts" style="font-size:12px;opacity:0.9;margin-top:3px;"></p>
+            </div>
+            <div class="zone-tabs-row" id="zmTabs"></div>
+            <div class="zone-coord-grid" id="zmBearers"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: MEMBER LOGIN -->
+    <div class="modal-backdrop" id="memberLoginModal" onclick="if(event.target===this) closeModal('memberLoginModal')">
+        <div class="modal-card" style="max-width:440px;">
+            <button aria-label="Close" type="button" class="modal-close-x" onclick="closeModal('memberLoginModal')">×</button>
+            <div class="sec-kicker">Member Portal</div>
+            <h3 style="font-family:var(--font-serif);font-size:28px;color:var(--crimson);margin-bottom:14px;">Member Login</h3>
+            <div id="loginFields">
+                <div class="field" style="margin-bottom:12px;">
+                    <label for="loginUserId">Member ID / Email</label>
+                    <input type="text" id="loginUserId" maxlength="150" autocomplete="username" placeholder="Member ID or registered email">
+                </div>
+                <div class="field" style="margin-bottom:16px;">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" autocomplete="current-password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button type="button" class="btn-gold" style="width:100%;" onclick="submitMemberLogin()">Sign in</button>
+            </div>
+            <section id="applicationStatus" hidden>
+                <div class="application-ticket">
+                    <span>Application ID</span>
+                    <strong id="applicationId"></strong>
+                    <button type="button" id="copyId">Copy ID</button>
+                </div>
+                <p id="statusHelp"></p>
+                <div class="status-actions">
+                    <button type="button" class="btn-gold" id="refreshStatus" onclick="viewProfile()">Check status</button>
+                    <button type="button" class="link-action" onclick="signOut()">Sign out</button>
+                </div>
+            </section>
+            <p role="status" id="loginMsg"></p>
+        </div>
+    </div>
+
+    <!-- MODAL: DIGITAL MEMBER ID CARD -->
+    <div class="modal-backdrop" id="idCardModal" onclick="if(event.target===this) closeModal('idCardModal')">
+        <div class="modal-card id-modal-card">
+            <button aria-label="Close" type="button" class="modal-close-x" onclick="closeModal('idCardModal')">×</button>
+            <div class="id-modal-title">DIGITAL MEMBER CARD</div>
+
+            <div class="id-tabs">
+                <button type="button" class="id-tab-btn" data-mode="front" onclick="setIdTab('front', this)">Front Side</button>
+                <button type="button" class="id-tab-btn" data-mode="back" onclick="setIdTab('back', this)">Back Side</button>
+                <button type="button" class="id-tab-btn active" data-mode="both" onclick="setIdTab('both', this)">Both Sides</button>
+            </div>
+
+            <p role="status" id="cardNotice"></p>
+            <details id="longCardFields" hidden><summary>Some text is abbreviated on the card. View full details</summary><p></p></details>
+            <div class="id-stage" id="idExportArea">
+                <!-- FRONT SIDE -->
+                <div class="id-sheet" id="idFrontSheet"><div class="sample">SAMPLE – NOT VALID</div>
+                    <img class="id-template-bg" src="images/id-front-template.webp" alt="ID Front Template">
+                    <div class="id-photo-slot">
+                        <img id="idCardPhoto" alt="Member portrait">
+                    </div>
+                    <div class="id-front-name" id="idCardName"></div>
+                    <div class="id-front-rows">
+                        <div class="id-kv-line"><span>Degree</span><span id="idCardCourse"></span></div>
+                        <div class="id-kv-line"><span>Year / Role</span><span id="idCardYear"></span></div>
+                        <div class="id-kv-line"><span>Zone</span><span id="idCardZone"></span></div>
+                        <div class="id-kv-line"><span>District</span><span id="idCardDistrict"></span></div>
+                    </div>
+                    <div class="id-member-block">
+                        <img class="id-member-qr" id="idCardQr" alt="QR code for member ID">
+                        <div class="id-member-number">
+                            <span>MEMBER ID</span>
+                            <strong id="idCardId"></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BACK SIDE (NO QR) -->
+                <div class="id-sheet" id="idBackSheet"><div class="sample">SAMPLE – NOT VALID</div>
+                    <img class="id-template-bg" src="images/id-back-template.webp" alt="ID Back Template">
+                    <div class="id-back-rows">
+                        <div class="id-kv-line"><span>:</span><span id="idBackDob"></span></div>
+                        <div class="id-kv-line"><span>:</span><span id="idBackGender"></span></div>
+                        <div class="id-kv-line"><span>:</span><span id="idBackPhone"></span></div>
+                        <div class="id-kv-line"><span>:</span><span id="idBackEmail"></span></div>
+                        <div class="id-kv-line"><span>:</span><span id="idBackAddr"></span></div>
+                    </div>
+                    <div class="id-back-valid">
+                        <span id="idBackValid"></span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="id-tab-btn" onclick="signOut()">Sign out</button>
+            <div class="id-export-actions">
+                <button type="button" class="btn-export-png" onclick="downloadIdPNG()">⬇ Download PNG</button>
+                <button type="button" class="btn-export-pdf" onclick="downloadIdPDF()">⬇ Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SETTINGS -->
+    <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
+        <div class="crest-settings-card">
+            <div class="crest-top-emblem"><img src="images/TNYLA_logo.webp" alt="TNYLA Crest"></div>
+            <button aria-label="Close" type="button" class="modal-close-x" onclick="closeModal('settingsModal')">×</button>
+            <h3 class="crest-title">SETTINGS</h3>
+
+            <div class="crest-row-2">
+                <div class="crest-panel">
+                    <div class="crest-panel-label">Language / மொழி</div>
+                    <div class="crest-pills">
+                        <button type="button" class="crest-pill active" id="langEnBtn" onclick="setTempSetting('lang','en')">✓ English</button>
+                        <button type="button" class="crest-pill" id="langTaBtn" onclick="setTempSetting('lang','ta')">தமிழ்</button>
+                    </div>
+                </div>
+                <div class="crest-panel">
+                    <div class="crest-panel-label">Theme Mode</div>
+                    <div class="crest-pills">
+                        <button type="button" class="crest-pill active" id="themeLightBtn" onclick="setTempSetting('theme','light')">Crimson</button>
+                        <button type="button" class="crest-pill" id="themeDarkBtn" onclick="setTempSetting('theme','dark')">Dark Glass</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="crest-toggle-row">
+                <span>🔔 Event &amp; Legal Alerts</span>
+                <button type="button" class="crest-switch-btn" id="alertsSwitch" onclick="toggleCrestSwitch('alerts')">ON</button>
+            </div>
+            <div class="crest-toggle-row">
+                <span>✨ Smooth Motion &amp; FX</span>
+                <button type="button" class="crest-switch-btn" id="motionSwitch" onclick="toggleCrestSwitch('motion')">ON</button>
+            </div>
+
+            <div class="crest-actions">
+                <button type="button" class="crest-reset-btn" onclick="resetSettings()">RESET</button>
+                <button type="button" class="crest-apply-btn" onclick="applySettings()">APPLY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADMIN PANEL -->
+    <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+        <div class="modal-card" style="max-width:500px;">
+            <button aria-label="Close" type="button" class="modal-close-x" onclick="closeModal('adminModal')">×</button>
+
+            <div id="adminScreen1">
+                <span class="admin-badge-restricted">RESTRICTED ACCESS</span>
+                <h3 style="font-family:var(--font-serif);font-size:26px;color:var(--crimson);">State Committee Admin Login</h3>
+                <p style="font-size:12.5px;color:var(--text-muted);margin:4px 0 14px;">Enter your assigned committee credentials.</p>
+                <div class="field" style="margin-bottom:10px;"><label for="adminIdInput">State Committee ID</label><input type="text" id="adminIdInput" autocomplete="username" placeholder="e.g. SC-01"></div>
+                <div class="field" style="margin-bottom:14px;"><label for="adminPassInput">Admin Password</label><input type="password" id="adminPassInput" autocomplete="current-password" placeholder="Enter Admin Password"></div>
+                <button type="button" class="btn-gold" style="width:100%;" onclick="unlockAdminPanel()">Unlock Admin Panel</button>
+                <p role="alert" id="adminLoginErr" style="font-size:12px;color:#b91c1c;margin-top:8px;"></p>
+            </div>
+
+            <div id="adminScreen2" style="display:none;">
+                <span class="admin-badge-restricted" style="background:#166534;">ADMIN ACTIVE</span>
+                <h3 style="font-family:var(--font-serif);font-size:26px;color:var(--crimson);">Member Status Control</h3>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                    <input type="text" id="adminSearchInput" aria-label="Member ID or email" oninput="clearReview()" placeholder="Member ID or email" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--border-soft);background:var(--bg-page);color:var(--text-main);">
+                    <button type="button" class="btn-gold" style="padding:10px 16px;" onclick="searchAdminMember()">Search</button>
+                </div>
+
+                <div class="queue-heading"><label for="pendingList">Pending applications <span id="queueCount"></span></label>
+                    <button type="button" class="link-action" onclick="reloadQueue()">Refresh</button>
+                </div>
+                <select id="pendingList" onchange="if(this.value){document.getElementById('adminSearchInput').value=this.value;searchAdminMember()}"></select>
+                <p role="status" id="queueMsg"></p>
+                <div id="adminMemberResult" style="display:none;" class="admin-member-box">
+                    <div class="review-heading"><img id="reviewPortrait" alt="Applicant portrait" width="72" height="72"><div><strong id="reviewName"></strong><small id="reviewEmail"></small></div></div>
+                    <div class="admin-kv"><span>ID:</span><strong id="admId">-</strong></div>
+                    <div class="admin-kv"><span>Zone:</span><strong id="admZone">-</strong></div>
+                    <div class="admin-kv"><span>Phone:</span><strong id="admPhone">-</strong></div>
+                    <div class="admin-kv"><span>Status:</span><strong id="admStatus">• ACTIVE</strong></div>
+                    <div class="field" style="margin-top:10px;"><label for="admReason">Termination Reason</label><input type="text" id="admReason" maxlength="400" placeholder="Required to terminate"></div>
+                    <p id="reviewDetails"></p>
+                    <a id="proofLink" download>Download supporting document</a>
+                    <div id="verification" class="field">
+                        <label for="receipt">Payment reference from the receipt</label>
+                        <input id="receipt" placeholder="Unique receipt reference" maxlength="80" minlength="5"><label for="validity">Valid through</label><input id="validity" type="date">
+                        <label><input type="checkbox" id="confirmed"> I verified the document and matched the fee against the association’s payment records.</label>
+                    </div>
+                    <p id="reviewMsg" role="status"></p>
+                    <div class="admin-btn-row">
+                        <button type="button" class="btn-terminate" onclick="updateAdminMemberStatus('TERMINATED')">Terminate</button>
+                        <button type="button" class="btn-reactivate" onclick="updateAdminMemberStatus('ACTIVE')" id="approveBtn">Reactivate</button>
+                    </div>
+                </div>
+                <button type="button" class="btn-outline-gold" style="width:100%;margin-top:14px;color:var(--crimson);border-color:var(--crimson);background:transparent;" onclick="lockAdminPanel()">Lock &amp; Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script defer src="./canvas.js"></script>
+    <script defer src="./pdf.js"></script>
+    <script defer src="./app.js"></script>
+    <script defer src="./membership.js"></script>
+</body>
+</html>
